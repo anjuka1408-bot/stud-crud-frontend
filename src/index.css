@@ -1,0 +1,321 @@
+@import url('https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root {
+  --ink: #132A3A;
+  --ink-soft: #57707D;
+  --ink-faint: #8CA0AA;
+  --paper: #EEF3F2;
+  --surface: #FFFFFF;
+  --rule: #DCE4E3;
+  --rule-strong: #C1CDCC;
+  --teal: #0E8C82;
+  --teal-deep: #0A6961;
+  --teal-bg: rgba(14, 140, 130, 0.08);
+  --amber: #CE8A2E;
+  --amber-bg: rgba(206, 138, 46, 0.12);
+  --brick: #B23B2E;
+  --brick-deep: #8F2E23;
+  --shadow-sm: 0 1px 2px rgba(19, 42, 58, 0.06);
+  --shadow-md: 0 10px 30px rgba(19, 42, 58, 0.10);
+  --radius: 10px;
+  --radius-sm: 6px;
+  --font-display: 'Zilla Slab', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 35px,
+    var(--rule) 35px,
+    var(--rule) 36px
+  );
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  max-width: 1080px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 48px 24px 72px;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2.15rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: var(--ink);
+  margin: 0 0 22px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--rule-strong);
+}
+
+p {
+  margin: 0 0 12px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Tabbed folder navigation ---------- */
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 4px;
+  margin: 0 0 -1px;
+  padding: 0 4px;
+  flex-wrap: wrap;
+}
+
+nav ul li {
+  margin: 0;
+}
+
+nav a {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  border-bottom: none;
+  padding: 10px 20px 12px;
+  border-radius: 10px 10px 0 0;
+  position: relative;
+  top: 1px;
+  transition: color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+
+nav a:hover {
+  color: var(--teal-deep);
+  background: #E3ECEB;
+}
+
+nav a.active {
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 -3px 0 var(--teal) inset;
+  transform: translateY(-2px);
+}
+
+nav a:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* ---------- Page surface ---------- */
+
+main.page {
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  border-radius: 0 12px 12px 12px;
+  box-shadow: var(--shadow-md);
+  padding: 40px 44px;
+  min-height: 320px;
+}
+
+/* ---------- Forms: fill-in-the-blank ledger lines ---------- */
+
+form {
+  display: block;
+  max-width: 460px;
+}
+
+label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 20px 0 6px;
+}
+
+label:first-of-type {
+  margin-top: 4px;
+}
+
+input {
+  width: 100%;
+  border: none;
+  border-bottom: 2px solid var(--rule-strong);
+  background: transparent;
+  padding: 9px 4px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--ink);
+  border-radius: 3px 3px 0 0;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+input:hover {
+  background: var(--paper);
+}
+
+input:focus {
+  outline: none;
+  border-bottom: 2px solid var(--teal);
+  background: var(--teal-bg);
+}
+
+input::placeholder {
+  color: var(--ink-faint);
+}
+
+/* ---------- Buttons ---------- */
+
+button {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 12px 24px;
+  margin-top: 26px;
+  cursor: pointer;
+  background: var(--teal);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+  transition: background 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+}
+
+button:hover {
+  background: var(--teal-deep);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--teal-deep);
+  outline-offset: 2px;
+}
+
+button.btn-outline {
+  background: transparent;
+  color: var(--teal-deep);
+  border: 1.5px solid var(--teal);
+  box-shadow: none;
+  margin-left: 12px;
+}
+
+button.btn-outline:hover {
+  background: var(--teal-bg);
+}
+
+button.btn-danger {
+  background: var(--brick);
+}
+
+button.btn-danger:hover {
+  background: var(--brick-deep);
+}
+
+/* ---------- Ledger table ---------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 0.95rem;
+}
+
+thead th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  padding: 0 14px 12px;
+  border-bottom: 2px solid var(--ink);
+}
+
+tbody td {
+  padding: 15px 14px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+}
+
+tbody tr:hover td {
+  background: var(--teal-bg);
+}
+
+.roll-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--teal-deep);
+  background: var(--teal-bg);
+  border: 1px dashed var(--teal);
+  border-radius: 999px;
+  padding: 3px 12px;
+}
+
+.status-text {
+  font-style: italic;
+  color: var(--ink-faint);
+  padding: 20px 0;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+  #root {
+    padding: 24px 14px 48px;
+  }
+  main.page {
+    padding: 26px 20px;
+    border-radius: 0 10px 10px 10px;
+  }
+  nav ul {
+    gap: 2px;
+  }
+  nav a {
+    padding: 9px 13px 10px;
+    font-size: 0.85rem;
+  }
+  h1 {
+    font-size: 1.7rem;
+  }
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
