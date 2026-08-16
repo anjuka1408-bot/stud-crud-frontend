@@ -6,7 +6,7 @@ function StudentList() {
     const [error, setError] = useState(null);
 
     useEffect(() => {
-        fetch("http://localhost:8080/students")
+        fetch("https://stud-crud-backend.onrender.com/students")
             .then((res) => res.json())
             .then((data) => {
                 setStudents(data);

@@ -17,7 +17,7 @@ function UpdateStudent() {
     const handleLoad = async () => {
         if (!rollno) return;
         try {
-            const response = await fetch(`http://localhost:8080/students/${rollno}`);
+            const response = await fetch(`https://stud-crud-backend.onrender.com/students/${rollno}`);
             if (response.ok) {
                 const data = await response.json();
                 setStudent({
@@ -39,7 +39,7 @@ function UpdateStudent() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const response = await fetch(`http://localhost:8080/students/${rollno}`, {
+            const response = await fetch(`https://stud-crud-backend.onrender.com/students/${rollno}`, {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ ...student, rollno }),

@@ -5,7 +5,7 @@ function DeleteStudent() {
 
     const handleDelete = async () => {
         try {
-            const response = await fetch(`http://localhost:8080/students/${rollno}`, {
+            const response = await fetch(`https://stud-crud-backend.onrender.com/students/${rollno}`, {
                 method: "DELETE",
             });
 
